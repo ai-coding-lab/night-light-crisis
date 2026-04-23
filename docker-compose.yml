@@ -1,0 +1,7 @@
+services:
+  night-light-crisis:
+    build: .
+    ports:
+      - "8887:80"
+    restart: unless-stopped
+

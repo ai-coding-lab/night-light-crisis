@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Night Light Crisis Summary</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-1: #04111e;
+      --bg-2: #02060c;
+      --cyan: #5cf3ff;
+      --amber: #ff8a3d;
+      --text: #eff7ff;
+      --muted: #90a7b8;
+    }
+
+    @keyframes gradientMove {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      overflow: hidden;
+      color: var(--text);
+      font-family: "Segoe UI", "Hiragino Sans", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(92, 243, 255, 0.18), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(255, 138, 61, 0.14), transparent 30%),
+        linear-gradient(-45deg, var(--bg-1), #081c30, #01060b, #14253f);
+      background-size: 400% 400%;
+      animation: gradientMove 8s ease infinite;
+    }
+
+    .frame {
+      width: min(100%, 390px);
+      border-radius: 30px;
+      padding: 26px 22px 24px;
+      background: rgba(0, 0, 0, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(18px);
+    }
+
+    .title {
+      font-size: 2rem;
+      line-height: 1.05;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      text-shadow: 0 0 18px rgba(92, 243, 255, 0.7);
+    }
+
+    .diagram,
+    .description {
+      opacity: 0;
+      animation: fadeSlideIn 0.45s ease 1s forwards;
+    }
+
+    .diagram {
+      margin-top: 18px;
+      display: grid;
+      place-items: center;
+    }
+
+    .description {
+      margin-top: 14px;
+      color: #d9e7f3;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .prompt-box {
+      margin-top: 18px;
+      padding: 18px 16px;
+      border-radius: 22px;
+      background: rgba(6, 17, 29, 0.86);
+      border: 1px solid rgba(92, 243, 255, 0.18);
+      box-shadow: inset 0 0 24px rgba(92, 243, 255, 0.05);
+      opacity: 0;
+      animation: fadeSlideIn 0.4s ease 2s forwards;
+    }
+
+    .prompt-header {
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .prompt-item {
+      position: relative;
+      width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      margin-top: 12px;
+      padding-left: 16px;
+      font-size: 0.92rem;
+      border-right: 2px solid var(--cyan);
+      opacity: 0;
+    }
+
+    .prompt-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.5em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 12px rgba(255, 138, 61, 0.7);
+    }
+
+    .prompt-item:nth-of-type(1) {
+      animation: typing 0.8s steps(32, end) 3s forwards;
+      opacity: 1;
+    }
+
+    .prompt-item:nth-of-type(2) {
+      animation: typing 0.8s steps(32, end) 4s forwards;
+      opacity: 1;
+    }
+
+    .prompt-item:nth-of-type(3) {
+      animation: typing 0.8s steps(32, end) 5s forwards;
+      opacity: 1;
+    }
+
+    .source {
+      margin-top: 14px;
+      font-size: 0.72rem;
+      color: #7c95a8;
+      opacity: 0;
+      animation: fadeSlideIn 0.35s ease 5s forwards;
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <h1 class="title">Night Light<br>Crisis</h1>
+
+    <div class="diagram">
+      <svg width="240" height="168" viewBox="0 0 240 168" aria-hidden="true">
+        <defs>
+          <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#5cf3ff" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#ff8a3d" stop-opacity="0.2" />
+          </linearGradient>
+        </defs>
+        <rect x="12" y="24" width="216" height="120" rx="22" fill="rgba(2,8,14,0.78)" stroke="rgba(92,243,255,0.25)" />
+        <circle cx="80" cy="84" r="42" fill="none" stroke="rgba(92,243,255,0.18)" />
+        <circle cx="80" cy="84" r="28" fill="none" stroke="rgba(92,243,255,0.22)" />
+        <circle cx="150" cy="84" r="34" fill="none" stroke="rgba(255,138,61,0.22)" />
+        <rect x="118" y="42" width="2" height="84" fill="#5cf3ff">
+          <animate attributeName="x" values="118;146;118" dur="3s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.7;1;0.7" dur="3s" repeatCount="indefinite" />
+        </rect>
+        <path d="M48 90 C62 64, 89 62, 104 88" fill="none" stroke="url(#beam)" stroke-width="4" stroke-linecap="round">
+          <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="2.4s" repeatCount="indefinite" />
+        </path>
+        <g>
+          <circle cx="68" cy="82" r="3" fill="#5cf3ff">
+            <animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="96" cy="74" r="3" fill="#5cf3ff">
+            <animate attributeName="opacity" values="1;0.3;1" dur="2.3s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="145" cy="88" r="3.5" fill="#ff8a3d">
+            <animate attributeName="opacity" values="1;0.15;1" dur="2.1s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="167" cy="78" r="3" fill="#ff8a3d">
+            <animate attributeName="opacity" values="0.5;1;0.5" dur="1.7s" repeatCount="indefinite" />
+          </circle>
+        </g>
+      </svg>
+    </div>
+
+    <p class="description">NASA の夜の地球画像で、戦争や災害のあとに街の明かりがどれだけ失われたかを比較する。</p>
+
+    <section class="prompt-box">
+      <div class="prompt-header">プロンプト(要約)</div>
+      <div class="prompt-item">5つのケーススタディを切り替え、各地域へズームする</div>
+      <div class="prompt-item">before / after の夜間光をシアン発光スライダーで比較する</div>
+      <div class="prompt-item">光量変化率、影響人口、出来事を HUD で大きく見せる</div>
+      <div class="source">Data: NASA GIBS, Black Marble Monthly Night Lights</div>
+    </section>
+  </main>
+</body>
+</html>
+
